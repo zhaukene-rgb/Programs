@@ -400,16 +400,14 @@
     </template>
 
     <script>
-        // =========================================================================
-        // 1. ОСЫ ЖЕРГЕ ӨЗ FIREBASE КОНФИГУРАЦИЯҢЫЗДЫ ҚОЙЫҢЫЗ
-        // =========================================================================
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            apiKey: "AIzaSyB_mPsZdaRXVYm7d9HJtiQRbjPutufRrJU",
+            authDomain: "voca-e27f3.firebaseapp.com",
+            projectId: "voca-e27f3",
+            storageBucket: "voca-e27f3.firebasestorage.app",
+            messagingSenderId: "363233465439",
+            appId: "1:363233465439:web:294a90cd6c0fa89729b7ea",
+            measurementId: "G-WQ27HH0B86"
         };
 
         const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
@@ -422,9 +420,6 @@
             db = firebase.firestore();
         }
 
-        // =========================================================================
-        // 2. 3 ТІЛДІК ИНТЕРФЕЙС СӨЗДІГІ (RU / EN / KK)
-        // =========================================================================
         const I18N = {
             ru: {
                 connecting: "Подключение к серверу...",
@@ -805,7 +800,7 @@
                     if (!cleanSpanish || !this.userSession) return;
                     this.isLoading = true;
                     let translated = '', example = '', rule = '';
-                    const targetLang = this.uiLang; // 'ru', 'en', or 'kk'
+                    const targetLang = this.uiLang;
                     
                     try {
                         const tRes = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=${targetLang}&dt=t&q=${encodeURIComponent(cleanSpanish)}`);
@@ -849,7 +844,7 @@
                             uid: this.userSession.uid,
                             spanish: cleanSpanish, 
                             translation: translated,
-                            russian: translated, // для обратной совместимости
+                            russian: translated,
                             lang: targetLang,
                             example: example, 
                             rule: rule, 
